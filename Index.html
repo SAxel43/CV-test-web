@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Thomas Garcia</title>
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+body{
+background:#020617;
+color:white;
+line-height:1.8;
+overflow-x:hidden;
+}
+
+/* FOND ANIME */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#1e293b 0%,#020617 70%);
+animation:bg 25s linear infinite;
+z-index:-1;
+}
+@keyframes bg{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* NAV */
+nav{
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+padding:15px;
+position:sticky;
+top:0;
+}
+nav ul{display:flex;justify-content:center;list-style:none;}
+nav li{margin:0 25px;}
+nav a{color:white;text-decoration:none;font-weight:bold;cursor:pointer;transition:.3s;}
+nav a:hover{color:#38bdf8;transform:scale(1.2);}
+
+/* PAGES */
+.page{display:none;max-width:1100px;margin:auto;padding:80px 20px;}
+.active{display:block;animation:fade .8s;}
+@keyframes fade{from{opacity:0;transform:translateY(30px);}to{opacity:1;}}
+
+/* HEADER */
+header{
+text-align:center;
+padding:100px 20px;
+overflow:hidden; /* FIX BUG */
+}
+
+/* PHOTO */
+.profile-pic{
+width:180px;height:180px;border-radius:50%;
+object-fit:cover;border:4px solid #38bdf8;
+box-shadow:0 0 40px rgba(56,189,248,.4);
+transition:.5s;
+}
+.profile-pic:hover{
+transform:scale(1.1);
+box-shadow:0 0 80px rgba(56,189,248,1);
+}
+
+h1{font-size:60px;margin-top:20px;}
+
+/* TYPING FIX */
+.typing{
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+margin:auto;
+animation:typing 3s steps(30) forwards, blink .7s infinite;
+}
+
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* TITRES */
+h2{
+font-size:34px;
+margin-bottom:25px;
+border-left:5px solid #38bdf8;
+padding-left:10px;
+}
+
+/* CARTES */
+.card{
+background:#0f172a;
+padding:25px;
+border-radius:12px;
+margin-bottom:25px;
+transition:.4s;
+}
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+/* SKILLS */
+.skill{margin-bottom:20px;}
+.bar{background:#1e293b;height:12px;border-radius:6px;}
+.progress{
+height:12px;
+background:linear-gradient(90deg,#38bdf8,#60a5fa);
+animation:load 2s forwards;
+}
+.p90{width:90%}.p80{width:80%}.p75{width:75%}
+
+/* TIMELINE */
+.timeline{border-left:3px solid #38bdf8;padding-left:20px;}
+.timeline-item{margin-bottom:30px;position:relative;}
+.timeline-item::before{
+content:"";position:absolute;left:-10px;top:5px;
+width:14px;height:14px;background:#38bdf8;border-radius:50%;
+}
+
+/* FORM */
+form{max-width:500px;}
+.form-group{margin-bottom:15px;display:flex;flex-direction:column;}
+input,textarea{
+padding:12px;border:none;border-radius:6px;
+background:#1e293b;color:white;
+}
+button{
+margin-top:10px;padding:14px;border:none;border-radius:6px;
+background:linear-gradient(90deg,#38bdf8,#3b82f6);
+color:white;font-weight:bold;cursor:pointer;
+transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+
+footer{text-align:center;padding:30px;color:#94a3b8;}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a onclick="showPage('home')">Accueil</a></li>
+<li><a onclick="showPage('profil')">Profil</a></li>
+<li><a onclick="showPage('skills')">Compétences</a></li>
+<li><a onclick="showPage('experience')">Expériences</a></li>
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</nav>
+
+<!-- ACCUEIL -->
+<div id="home" class="page active">
+<header>
+<img src="photo.jpg" class="profile-pic">
+<h1>Thomas Garcia</h1>
+<p class="typing">Ingénieur • Communication • Marketing</p>
+</header>
+
+<h2>Présentation générale</h2>
+
+<p>
+Bienvenue sur mon CV interactif. Ce site a été conçu comme une vitrine professionnelle moderne permettant de présenter mon parcours, mes compétences et mes expériences de manière dynamique et interactive.
+</p>
+
+<p>
+Je m'intéresse particulièrement aux domaines de la communication, du marketing digital et de la gestion de projet. Ces domaines me permettent de combiner créativité, stratégie et analyse.
+</p>
+
+<p>
+Rigoureux, motivé et organisé, je suis capable de m’adapter rapidement et de travailler efficacement en équipe comme en autonomie.
+</p>
+
+</div>
+
+<!-- PROFIL -->
+<div id="profil" class="page">
+
+<h2>Profil professionnel</h2>
+
+<div class="card">
+<p>
+Je possède un excellent sens du relationnel et une grande capacité d’adaptation. Mon parcours m’a permis de développer des compétences solides en communication et en organisation.
+</p>
+
+<p>
+Je suis également très à l’aise avec les outils numériques, ce qui me permet de proposer des solutions modernes et efficaces.
+</p>
+</div>
+
+<div class="card">
+<h3>Objectifs professionnels</h3>
+<p>
+Mon objectif est d’intégrer une entreprise dynamique afin de développer mes compétences et participer à des projets concrets.
+</p>
+</div>
+
+</div>
+
+<!-- COMPETENCES -->
+<div id="skills" class="page">
+
+<h2>Compétences</h2>
+
+<div class="skill">
+<p>Communication</p>
+<div class="bar"><div class="progress p90"></div></div>
+</div>
+
+<div class="skill">
+<p>Marketing digital</p>
+<div class="bar"><div class="progress p80"></div></div>
+</div>
+
+<div class="skill">
+<p>Gestion de projet</p>
+<div class="bar"><div class="progress p75"></div></div>
+</div>
+
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience" class="page">
+
+<h2>Expériences professionnelles</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Durance Média</h3>
+<p>Communication digitale et gestion des réseaux sociaux.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Bio&Bon</h3>
+<p>Organisation d’événements et promotion de produits.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Tempo</h3>
+<p>Création de supports de communication.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+
+<h2>Contact</h2>
+
+<form action="mailto:sicard43@outlook.fr" method="post" enctype="text/plain">
+
+<div class="form-group">
+<label>Nom</label>
+<input type="text" name="nom" required>
+</div>
+
+<div class="form-group">
+<label>Prénom</label>
+<input type="text" name="prenom" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Message</label>
+<textarea name="message" rows="5" required></textarea>
+</div>
+
+<button type="submit">Envoyer</button>
+
+</form>
+
+</div>
+
+<footer>
+© 2026 CV interactif - Thomas Garcia
+</footer>
+
+<script>
+function showPage(pageId){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(pageId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
+```
